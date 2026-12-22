@@ -1,4 +1,4 @@
-<img width="1917" height="1058" alt="image" src="https://github.com/user-attachments/assets/23a55cdd-dd43-4bd6-a227-cd18ef5f4279" /># NILO-DHAG
+
 JalSuraksha – Water Disaster Early Warning System
 JalSuraksha is a location-based flood monitoring and early-warning web application designed to help people identify potential water-related disasters near their current location.
 
