@@ -1,279 +1,238 @@
+# JalSuraksha
 
-JalSuraksha – Water Disaster Early Warning System
-JalSuraksha is a location-based flood monitoring and early-warning web application designed to help people identify potential water-related disasters near their current location.
+**Water Disaster Early Warning System**
 
-The application uses GPS location, rainfall information, river discharge, elevation data, historical flood exposure and community reports to estimate flood risk and provide safety recommendations.
+> Know the Risk. Stay Alert. Stay Safe.
 
-Its main goal is to provide people with location-specific information so they can stay informed and take precautions before a water disaster occurs.
+JalSuraksha is a location-based flood monitoring and early-warning web application that helps people identify potential water-related disasters near their current location.
 
- Project Objectives
-Detect the user's current location using GPS.
+It uses GPS location, rainfall information, river discharge, elevation data, historical flood exposure and community reports to estimate flood risk and provide safety recommendations. Its main goal is to give people location-specific information so they can stay informed and take precautions before a water disaster occurs.
 
-Estimate flood risk around the user's location.
+> [!WARNING]
+> JalSuraksha is a student prototype, **not** an official disaster-warning authority. Always follow warnings from Nepal's Department of Hydrology and Meteorology (DHM), the National Disaster Risk Reduction and Management Authority (NDRRMA) and your local ward office.
 
-Identify nearby rivers and potentially vulnerable areas.
+---
 
-Display flood-risk zones through an interactive map.
+## Table of Contents
 
-Provide early alerts about potential water-related disasters.
+- [Project Objectives](#project-objectives)
+- [Main Features](#main-features)
+- [Flood Risk Calculation](#flood-risk-calculation)
+- [Technologies Used](#technologies-used)
+- [Project Structure](#project-structure)
+- [How to Run](#how-to-run)
+- [Privacy and Safety](#privacy-and-safety)
+- [Current Limitations](#current-limitations)
+- [Future Enhancements](#future-enhancements)
+- [Project Information](#project-information)
+- [Our Mission](#our-mission)
 
-Allow users to submit community reports with photographs.
+---
 
-Provide safety recommendations based on the estimated risk.
+## Project Objectives
 
-Improve public awareness and disaster preparedness.
+- Detect the user's current location using GPS.
+- Estimate flood risk around that location.
+- Identify nearby rivers and potentially vulnerable areas.
+- Display flood-risk zones on an interactive map.
+- Provide early alerts about potential water-related disasters.
+- Allow users to submit community reports with photographs.
+- Provide safety recommendations based on the estimated risk.
+- Improve public awareness and disaster preparedness.
 
-Main Features
-1. Live Location Detection
-Automatically detects the user's current location through GPS.
+---
 
-Displays the user's coordinates and nearby geographical information.
+## Main Features
 
-Refreshes location information when the user moves.
+### Live Location Detection
 
-Uses Kathmandu as a simulated location if GPS access is unavailable.
+- Automatically detects the user's location through GPS.
+- Displays coordinates and nearby geographical information.
+- Refreshes location information when the user moves.
+- Uses Kathmandu as a simulated location if GPS is unavailable.
 
-2. Flood Risk Assessment
-The application calculates a flood-risk score from 0 to 100 using multiple environmental factors.
+### Flood Risk Assessment
 
-The five risk categories are:
+The application calculates a flood-risk score from 0 to 100 using multiple environmental factors, and shows a visual water-level gauge.
 
-Risk Score	Risk Level
-0–19	Low
-20–37	Caution
-38–57	Moderate
-58–77	High
-78–100	Critical
-The application also displays a visual water-level gauge to help users understand the current risk level.
+| Risk Score | Risk Level |
+|:----------:|------------|
+| 0–19       | Low        |
+| 20–37      | Caution    |
+| 38–57      | Moderate   |
+| 58–77      | High       |
+| 78–100     | Critical   |
 
-3. Interactive Risk Map
-The application uses Leaflet.js to display geographical information.
+### Interactive Risk Map
 
-Map features include:
+Built with Leaflet.js, the map shows:
 
-User's current location.
+- The user's current location
+- Nearby rivers
+- Estimated flood-risk zones
+- Historical flood-record areas
+- Community disaster reports
+- Sample emergency shelter locations
 
-Nearby rivers.
+Users can turn map layers on or off.
 
-Estimated flood-risk zones.
+### Community Disaster Reporting
 
-Historical flood-record areas.
+Each report includes:
 
-Community disaster reports.
+- A photograph of the affected area
+- GPS coordinates
+- Location or nearby landmark
+- Type of disaster
+- Estimated water level
+- Description of the situation
 
-Sample emergency shelter locations.
+**Supported disaster types:** flooding, river overflow, flash flood, waterlogging, blocked drainage and water-related landslides.
 
-Users can enable or disable different map layers.
+> [!NOTE]
+> Reports remain **pending** until they receive two confirmations.
 
-4. Community Disaster Reporting
-Users can report water-related disasters by providing:
+### Early Warning and Alerts
 
-A photograph of the affected area.
+Alerts are generated from estimated flood risk, rainfall, river conditions and nearby reports. Users can:
 
-GPS coordinates.
+- View active alerts
+- Enable browser notifications
+- Check why an alert was generated
+- View the affected area on the map
 
-Location or nearby landmark.
+### Data Transparency
 
-Type of disaster.
+The application shows the data behind each risk assessment:
 
-Estimated water level.
+- Rainfall and weather information
+- River discharge
+- Ground elevation
+- Nearby rivers
+- Community reports
+- Historical flood exposure
 
-Description of the situation.
+---
 
-Supported disaster types:
+## Flood Risk Calculation
 
-Flooding
+The application uses a weighted risk-assessment model. Each factor receives a score from 0 to 100.
 
-River overflow
+| Risk Factor                | Weight   |
+|----------------------------|---------:|
+| Current rainfall           | 18%      |
+| Rainfall forecast          | 18%      |
+| River discharge            | 24%      |
+| Terrain and river distance | 16%      |
+| Historical flood records   | 12%      |
+| Community reports          | 12%      |
+| **Total**                  | **100%** |
 
-Flash flood
-
-Waterlogging
-
-Blocked drainage
-
-Water-related landslides
-
-Reports remain pending until they receive two confirmations.
-
-5. Early Warning and Alerts
-The application generates location-specific alerts based on estimated flood risk, rainfall, river conditions and nearby reports.
-
-Users can:
-
-View active alerts.
-
-Enable browser notifications.
-
-Check why an alert was generated.
-
-View the affected area on the map.
-
-6. Data Transparency
-The application provides information about the data sources used for risk assessment.
-
-It displays:
-
-Rainfall and weather information.
-
-River discharge.
-
-Ground elevation.
-
-Nearby rivers.
-
-Community reports.
-
-Historical flood exposure.
-
-📊 Flood Risk Calculation
-The application uses a weighted risk-assessment model.
-
-Risk Factor	Weight
-Current rainfall	18%
-Rainfall forecast	18%
-River discharge	24%
-Terrain and river distance	16%
-Historical flood records	12%
-Community reports	12%
-Total	100%
-Each factor receives a score between 0 and 100.
-
-The final risk score is calculated using:
-
+```text
 Risk Score = Σ (Factor Score × Factor Weight)
+```
 
-Unavailable factors are excluded and the remaining weights are normalized.
+- Unavailable factors are excluded and the remaining weights are normalized.
+- If rainfall **and** river data are both unavailable, the application shows **UNKNOWN RISK** instead of a misleading low-risk result.
 
-If rainfall and river data are both unavailable, the application displays UNKNOWN RISK instead of incorrectly showing a low-risk condition.
+---
 
-🛠️ Technologies Used
-Frontend
-HTML5 – Application structure.
+## Technologies Used
 
-CSS3 – Styling and responsive design.
+| Category | Technology | Purpose |
+|----------|------------|---------|
+| Frontend | HTML5 | Application structure |
+| Frontend | CSS3 | Styling and responsive design |
+| Frontend | JavaScript | Functionality and risk calculations |
+| Mapping | Leaflet.js | Interactive maps |
+| Location | Browser Geolocation API | GPS location detection |
+| Map data | OpenStreetMap | River and geographical information |
+| Map data | Esri Dark Gray Canvas | Map background |
+| External data | Open-Meteo API | Rainfall and weather forecasts |
+| External data | GloFAS | Modelled river discharge |
+| External data | Open-Meteo Elevation API | Ground elevation |
+| External data | Copernicus DEM | Elevation data |
+| Browser | Notifications API | Alerts |
+| Browser | FileReader API | Image reading |
+| Browser | Canvas API | Image compression |
+| Browser | Local storage | Community report storage |
 
-JavaScript – Application functionality and risk calculations.
+---
 
-Mapping and Location
-Leaflet.js – Interactive maps.
+## Project Structure
 
-Browser Geolocation API – GPS location detection.
+```text
+NILO-DHAGO/
+├── baahavalerts.html   # HTML, CSS and JavaScript (single-file prototype)
+└── README.md           # Project documentation
+```
 
-OpenStreetMap – River and geographical information.
+The single HTML file contains the interface, styling, GPS integration, risk assessment, maps, community reporting and alert system.
 
-Esri Dark Gray Canvas – Map background.
+---
 
-External Data Sources
-Open-Meteo API – Rainfall and weather forecasts.
+## How to Run
 
-GloFAS – Modelled river discharge information.
+1. Download or clone the repository.
+2. Open the project folder.
+3. Open `baahavalerts.html` in a modern web browser.
+4. Allow location permission when asked.
+5. Wait for the application to collect geographical and environmental data.
+6. Explore the dashboard, map, reports, alerts and data sections.
 
-Open-Meteo Elevation API – Ground elevation.
+> [!IMPORTANT]
+> GPS generally requires HTTPS or `localhost`. Opening the file directly may stop some browser features from working.
 
-Copernicus DEM – Elevation data.
+---
 
-Browser Features
-Browser Notifications API.
+## Privacy and Safety
 
-FileReader API – Image reading.
+- Location permission is requested through the browser.
+- Community reports include location coordinates and photographs.
+- Only take photographs from a safe place.
 
-Canvas API – Image compression.
+---
 
-Local browser storage – Community report storage.
+## Current Limitations
 
- Project Structure
-JalSuraksha/
-│
-├── index.html
-│   ├── HTML structure
-│   ├── CSS styling
-│   ├── JavaScript functionality
-│   ├── GPS integration
-│   ├── Risk assessment system
-│   ├── Interactive maps
-│   ├── Community reporting
-│   └── Alert system
-│
-└── README.md
-The current prototype contains the HTML, CSS and JavaScript in a single HTML file.
+- Historical flood-record areas are illustrative.
+- Emergency shelter locations are sample placeholders.
+- Community reports are stored in the browser, not in a shared online database.
+- Official Nepal disaster warnings are not yet connected.
+- Browser notifications are not a complete background push-notification service.
+- The GloFAS model has limited spatial resolution and may miss local flash floods.
+- A backend server and Firebase integration are needed for reliable multi-user reporting and targeted push notifications.
 
- How to Run the Project
-Download or clone the project.
+---
 
-Open the project folder.
+## Future Enhancements
 
-Open index.html using a modern web browser.
+- [ ] Real-time monitoring through official river gauges
+- [ ] Firebase integration for cloud storage and notifications
+- [ ] Shared community reporting system
+- [ ] Verified emergency shelter database
+- [ ] AI-assisted analysis of flood photographs
+- [ ] Flood-prone area identification and prioritization
+- [ ] More accurate local flood prediction
+- [ ] Nepali and English language support
+- [ ] Offline emergency information and safety guidelines
 
-Allow location permission when requested.
+---
 
-Wait for the application to collect geographical and environmental information.
+## Project Information
 
-Explore the dashboard, map, reports, alerts and data sections.
+| Field | Details |
+|---|---|
+| **Project Name** | JalSuraksha |
+| **Category** | Water Disaster Management |
+| **Type** | Web-based application |
+| **Primary Purpose** | Flood risk assessment and early warning |
+| **Target Users** | Residents, communities, travelers and disaster-management organizations |
 
-Important: GPS functionality generally requires HTTPS or localhost. Opening the application directly from a file may prevent some browser features from working.
+---
 
- Privacy and Safety
-Location permission is requested through the browser.
+## Our Mission
 
-Community reports include location coordinates and photographs.
+To use technology, geographical information and community participation to help people understand the water-related disaster risks around them.
 
-Users should only take photographs from a safe place.
-
-The application should not be treated as an official disaster-warning authority.
-
-Current Limitations
-This project is currently a student prototype.
-
-Some features require further development before real-world deployment:
-
-Historical flood-record areas are illustrative.
-
-Emergency shelter locations are sample placeholders.
-
-Community reports are stored locally in the browser rather than a shared online database.
-
-Official Nepal disaster warnings are not yet connected.
-
-Browser notifications are not equivalent to a complete background push-notification service.
-
-The GloFAS model has limited spatial resolution and may not detect every local flash flood.
-
-A backend server and Firebase integration are required for reliable multi-user reporting and targeted push notifications.
-
-Users should always follow official warnings from Nepal's Department of Hydrology and Meteorology (DHM), National Disaster Risk Reduction and Management Authority (NDRRMA), and their local ward office.
-
- Future Enhancements
-Real-time flood monitoring through official river gauges.
-
-Firebase integration for cloud storage and notifications.
-
-Shared community reporting system.
-
-Verified emergency shelter database.
-
-AI-assisted analysis of uploaded flood photographs.
-
-Flood-prone area identification and prioritization.
-
-More accurate local flood prediction.
-
-Nepali and English language support.
-
-Offline emergency information and safety guidelines.
-
- Project Information
-Project Name: JalSuraksha
-
-Project Category: Water Disaster Management
-
-Project Type: Web-Based Application
-
-Primary Purpose: Flood Risk Assessment and Early Warning
-
-Target Users: Residents, communities, travelers and disaster-management organizations.
-
- Our Mission
-Our mission is to use technology, geographical information and community participation to help people understand water-related disaster risks around them.
-
-JalSuraksha – Know the Risk. Stay Alert. Stay Safe.
+<p align="center"><b>JalSuraksha – Know the Risk. Stay Alert. Stay Safe.</b></p>
